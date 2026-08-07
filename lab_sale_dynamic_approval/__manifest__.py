@@ -9,7 +9,7 @@ Sales Dynamic Multi-Level Approval Matrix
 This module adds a Multi-Level Dynamic Approval Matrix feature to Sales Orders (sale.order).
 Approval rules can be configured based on Sales Teams (team_id), minimum total amount (min_amount), and sequence.
     """,
-    'author': 'Antigravity AI',
+    'author': 'Anoma Labs',
     'website': 'https://www.odoo.com',
     'depends': ['sale'],
     'data': [

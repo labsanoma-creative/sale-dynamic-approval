@@ -131,5 +131,5 @@ This module is licensed under the **GNU Lesser General Public License v3.0 (LGPL
 ## 📞 Support & Contributions
 
 For questions, feature requests, or bug reports, please contact:
-- **Author**: Antigravity AI
+- **Author**: Anoma Labs
 - **Website**: [https://www.odoo.com](https://www.odoo.com)
