@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Sale Order Form View -->
+    <record id="view_order_form_inherit_approval" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.approval</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Add Hidden Fields for Evaluation -->
+            <xpath expr="//field[@name='state']" position="before">
+                <field name="need_my_approval" invisible="1"/>
+                <field name="is_approval_completed" invisible="1"/>
+            </xpath>
+
+            <!-- Add Approval Buttons to Header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_dynamic_approve" 
+                        string="Approve" 
+                        type="object" 
+                        class="oe_highlight" 
+                        invisible="not need_my_approval"/>
+                <button name="action_dynamic_reject" 
+                        string="Reject" 
+                        type="object" 
+                        class="btn-danger" 
+                        invisible="not need_my_approval"/>
+            </xpath>
+
+            <!-- Display Dynamic Approval State Badge in Form Sheet -->
+            <xpath expr="//div[hasclass('oe_title')]" position="after">
+                <div class="alert alert-warning" role="alert" invisible="not dynamic_approval_state or is_approval_completed">
+                    <strong>Approval Status: </strong>
+                    <field name="dynamic_approval_state" readonly="1" nolabel="1" class="fw-bold d-inline"/>
+                </div>
+                <div class="alert alert-success" role="alert" invisible="not approval_line_ids or not is_approval_completed">
+                    <strong>Approval Status: </strong> All approvals completed!
+                </div>
+            </xpath>
+
+            <!-- Add Approval Matrix Notebook Page -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Approval Matrix" name="approval_matrix">
+                    <field name="approval_line_ids" readonly="1">
+                        <list string="Approval Lines">
+                            <field name="sequence"/>
+                            <field name="name"/>
+                            <field name="user_id"/>
+                            <field name="state" widget="badge" 
+                                   decoration-info="state == 'pending'" 
+                                   decoration-success="state == 'approved'" 
+                                   decoration-danger="state == 'rejected'"/>
+                            <field name="approval_date"/>
+                            <field name="notes"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

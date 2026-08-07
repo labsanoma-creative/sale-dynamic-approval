@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View for Approval By Sales Teams -->
+    <record id="view_sale_approval_team_rule_tree" model="ir.ui.view">
+        <field name="name">sale.approval.team.rule.tree</field>
+        <field name="model">sale.approval.team.rule</field>
+        <field name="arch" type="xml">
+            <list string="Approval By Sales Teams">
+                <field name="team_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View for Approval By Sales Teams -->
+    <record id="view_sale_approval_team_rule_form" model="ir.ui.view">
+        <field name="name">sale.approval.team.rule.form</field>
+        <field name="model">sale.approval.team.rule</field>
+        <field name="arch" type="xml">
+            <form string="Approval By Sales Team">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="team_id"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Approval Sequence" name="approval_sequence">
+                            <field name="line_ids">
+                                <list string="Approvers Sequence" editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="user_id"/>
+                                    <field name="min_amount"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action for Approval By Sales Teams -->
+    <record id="action_sale_approval_team_rule" model="ir.actions.act_window">
+        <field name="name">Approval By Sales Teams</field>
+        <field name="res_model">sale.approval.team.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Sales Team Approval Rule!
+            </p>
+            <p>
+                Configure approval rules and sequential approvers per Sales Team.
+            </p>
+        </field>
+    </record>
+</odoo>
