@@ -98,7 +98,7 @@ In modern business environments, sales managers and executives need full control
 
 ## 🔒 Technical Specifications
 
-- **Module Name**: `sale_dynamic_approval`
+- **Module Name**: `lab_sale_dynamic_approval`
 - **Odoo Version**: 19.0
 - **Category**: Sales / Sales
 - **Dependencies**: `sale`
@@ -117,7 +117,7 @@ This module includes complete automated unit tests covering rule generation, mul
 
 To run the tests:
 ```bash
-odoo-bin -c /path/to/odoo.conf -i sale_dynamic_approval --test-enable --stop-after-init
+odoo-bin -c /path/to/odoo.conf -i lab_sale_dynamic_approval --test-enable --stop-after-init
 ```
 
 ---

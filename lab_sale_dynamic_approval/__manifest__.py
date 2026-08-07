@@ -1,5 +1,5 @@
 {
-    'name': 'Sales Dynamic Multi-Level Approval',
+    'name': 'Sale Dynamic Approval',
     'version': '19.0.1.0.0',
     'category': 'Sales/Sales',
     'summary': 'Multi-Level Dynamic Approval Matrix for Sales Orders',
