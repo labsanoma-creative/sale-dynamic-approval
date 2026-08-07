@@ -21,6 +21,7 @@ Approval rules can be configured based on Sales Teams (team_id), minimum total a
         'views/sale_order_views.xml',
         'views/menu_views.xml',
     ],
+    'images': ['static/description/banner.png'],
     'installable': True,
     'application': True,
     'license': 'LGPL-3',
