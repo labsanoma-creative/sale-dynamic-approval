@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_approval_rule_user,sale.approval.rule.user,model_sale_approval_rule,sales_team.group_sale_salesman,1,0,0,0
+access_sale_approval_rule_manager,sale.approval.rule.manager,model_sale_approval_rule,sales_team.group_sale_manager,1,1,1,1
+access_sale_approval_team_rule_user,sale.approval.team.rule.user,model_sale_approval_team_rule,sales_team.group_sale_salesman,1,0,0,0
+access_sale_approval_team_rule_manager,sale.approval.team.rule.manager,model_sale_approval_team_rule,sales_team.group_sale_manager,1,1,1,1
+access_sale_approval_team_line_user,sale.approval.team.line.user,model_sale_approval_team_line,sales_team.group_sale_salesman,1,0,0,0
+access_sale_approval_team_line_manager,sale.approval.team.line.manager,model_sale_approval_team_line,sales_team.group_sale_manager,1,1,1,1
+access_sale_approval_line_user,sale.approval.line.user,model_sale_approval_line,sales_team.group_sale_salesman,1,1,1,1
+access_sale_approval_line_manager,sale.approval.line.manager,model_sale_approval_line,sales_team.group_sale_manager,1,1,1,1
+access_sale_approval_reject_wizard_user,sale.approval.reject.wizard.user,model_sale_approval_reject_wizard,sales_team.group_sale_salesman,1,1,1,1
+access_sale_approval_reject_wizard_manager,sale.approval.reject.wizard.manager,model_sale_approval_reject_wizard,sales_team.group_sale_manager,1,1,1,1

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Parent Menu for Approval Rules under Sales -> Configuration -->
+    <menuitem id="menu_sale_approval_rule_root"
+              name="Approval Rules"
+              parent="sale.menu_sales_config"
+              sequence="35"/>
+
+    <!-- Submenu: Approval By Amount -->
+    <menuitem id="menu_sale_approval_rule_amount"
+              name="Approval By Amount"
+              parent="menu_sale_approval_rule_root"
+              action="action_sale_approval_rule"
+              sequence="10"/>
+
+    <!-- Submenu: Approval By Sales Teams -->
+    <menuitem id="menu_sale_approval_team_rule"
+              name="Approval By Sales Teams"
+              parent="menu_sale_approval_rule_root"
+              action="action_sale_approval_team_rule"
+              sequence="20"/>
+</odoo>

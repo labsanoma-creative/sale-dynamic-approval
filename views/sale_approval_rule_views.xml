@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View for Approval By Amount -->
+    <record id="view_sale_approval_rule_tree" model="ir.ui.view">
+        <field name="name">sale.approval.rule.tree</field>
+        <field name="model">sale.approval.rule</field>
+        <field name="arch" type="xml">
+            <list string="Approval By Amount" default_order="sequence, id">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="min_amount"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View for Approval By Amount -->
+    <record id="view_sale_approval_rule_form" model="ir.ui.view">
+        <field name="name">sale.approval.rule.form</field>
+        <field name="model">sale.approval.rule</field>
+        <field name="arch" type="xml">
+            <form string="Approval By Amount">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="user_id"/>
+                            <field name="min_amount"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action for Approval By Amount -->
+    <record id="action_sale_approval_rule" model="ir.actions.act_window">
+        <field name="name">Approval By Amount</field>
+        <field name="res_model">sale.approval.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new Sales Approval Rule by Amount!
+            </p>
+            <p>
+                Define stages, approvers, and minimum threshold amounts required to approve Sales Orders.
+            </p>
+        </field>
+    </record>
+</odoo>
